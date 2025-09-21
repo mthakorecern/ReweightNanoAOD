@@ -15,7 +15,7 @@ import math
 
 from PhysicsTools.NanoAODTools.postprocessing.framework.datamodel import Collection 
 from PhysicsTools.NanoAODTools.postprocessing.framework.eventloop import Module
-from kFactorTool import *
+from .kFactorTool import *
 
 class wandzgenptweight(Module):
 	def __init__(self, filename, year=2016, isData=False):
@@ -69,7 +69,7 @@ class wandzgenptweight(Module):
 		GenV = []
 		if (search("DY",self.filename)):
 			genParticles = Collection(event, "GenPart")
-			GenV = list(filter(lambda gen : (gen.pdgId == 23) and (gen.status == 22), genParticles))
+			GenV = list([gen for gen in genParticles if (gen.pdgId == 23) and (gen.status == 22)])
 			if len(GenV) > 0:
 				GenV_pt = GenV[0].pt
 				ewkZWeight *= self.kFactorTool.getEWKZ(GenV_pt)
@@ -85,7 +85,7 @@ class wandzgenptweight(Module):
 
 		elif(search("WJet",self.filename)):
 			genParticles = Collection(event, "GenPart")
-			GenV = list(filter(lambda gen : (abs(gen.pdgId) == 24) and gen.status == 22, genParticles))   
+			GenV = list([gen for gen in genParticles if (abs(gen.pdgId) == 24) and gen.status == 22])   
 			if len(GenV) > 0:
 				GenV_pt = GenV[0].pt
 				ewkWWeight *= self.kFactorTool.getEWKW(GenV_pt)
@@ -130,10 +130,10 @@ def call_postpoc(files):
 	print(filename)
 	
 	if (search("Run", filename)):
-		print ("This is a ",args.year," Data file = ",filename)
+		print(("This is a ",args.year," Data file = ",filename))
 		mainModule = lambda: wandzgenptweight(filename,args.year,True)
 	else:
-		print ("This is a ",args.year," MC file = ", filename)
+		print(("This is a ",args.year," MC file = ", filename))
 		mainModule = lambda: wandzgenptweight(filename,args.year,False)
 	
 	p = PostProcessor(args.tempStore,[files], cut=None, branchsel=None,modules=[mainModule()], postfix="",noOut=False,outputbranchsel=None)
@@ -168,8 +168,8 @@ if __name__ == "__main__":
 		try:
 			print ("Using Multithreading")
 			pool = np.Pool(int(args.ncores))
-			print ("list", argList)
+			print(("list", argList))
 			res=pool.map(call_postpoc, argList)
 		except Exception as error:
 			print ("MultiProc error - needs debugging")
-			print("An exception occurred:", type(error).__name__)
+			print(("An exception occurred:", type(error).__name__))

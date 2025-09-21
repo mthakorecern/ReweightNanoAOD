@@ -1,7 +1,7 @@
-from helper import modulepath, ensureTFile
+from .helper import modulepath, ensureTFile
 import os, re
 import math
-from get2016kfactors import *
+from .get2016kfactors import *
 
 #path = modulepath+'/kfactors/'
 #path = '/afs/hep.wisc.edu/home/vshang/public/tDM_nanoAOD/CMSSW_10_2_9/src/PhysicsTools/NanoAODTools/python/postprocessing/corrections/kfactors/'

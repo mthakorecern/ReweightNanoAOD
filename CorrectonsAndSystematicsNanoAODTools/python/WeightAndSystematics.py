@@ -79,7 +79,7 @@ class WeightsAndAssociatedSystematics(Module):
 			self.pnettight = 0.9880
 			self.jsonFile = os.environ['CMSSW_BASE']+'/src/ReweightNanoAOD/CorrectonsAndSystematicsNanoAODTools/python/CorrectionHelpers/HbbpnetSFs/2018_weights.json'
 
-		print("Year = ",self.year," file = ",self.jsonFile)
+		print(("Year = ",self.year," file = ",self.jsonFile))
 
 		with open(self.jsonFile,'r') as jsonFileRead:
 			self.jsonInfo = json.load(jsonFileRead) 	
@@ -192,12 +192,12 @@ class WeightsAndAssociatedSystematics(Module):
 		#Modify the code to input the XS weights calculation
 		self.out = wrappedOutputTree
 		if (self.isMC):
-			print(" The inputFile name gotten from the beginFile fn : ",type(inputFile),"   ",inputFile.GetName())
+			print((" The inputFile name gotten from the beginFile fn : ",type(inputFile),"   ",inputFile.GetName()))
 			filenameForJson = (inputFile.GetName().strip().split('/')[-1]).split('.')[-2]
 			self.filename = filenameForJson
 			self.XS = self.xsInfo[self.filename]['XS'] * 1e-12
 			self.totalNumberOfEvents = self.countsInfo[self.filename]
-			print(" Filename for JSON : ",self.filename," XS = ",self.XS," sumofgenwts = ",self.totalNumberOfEvents)
+			print((" Filename for JSON : ",self.filename," XS = ",self.XS," sumofgenwts = ",self.totalNumberOfEvents))
 			#1. Add the XS and Lumi Scaling for the event
 			self.out.branch("xsWeight","F")
 
@@ -1262,12 +1262,12 @@ class WeightsAndAssociatedSystematics(Module):
 			#print ("This is a TTbar sample : ",self.filename)
 			genParticles = Collection(event, "GenPart")
 			#Filter the genPart collection to pick out top (pdgid is 6) and make sure top quark in MC is defined at parton level, after radiation and before decay, using the 'isLastCopy' i.e status 62
-			top = list(filter(lambda gen : (gen.pdgId == 6) and (gen.status == 62), genParticles))
+			top = list([gen for gen in genParticles if (gen.pdgId == 6) and (gen.status == 62)])
 			if len(top) > 0:
 				SF_top = 0.103*np.exp(-0.0118*top[0].pt) - 0.000134*top[0].pt + 0.973
 			
 			#Repeat the same for antitop
-			antitop = list(filter(lambda gen : (gen.pdgId == -6) and (gen.status == 62), genParticles))
+			antitop = list([gen for gen in genParticles if (gen.pdgId == -6) and (gen.status == 62)])
 			if len(antitop) > 0:
 				SF_antitop = 0.103*np.exp(-0.0118*antitop[0].pt) - 0.000134*antitop[0].pt + 0.973
 		
@@ -1295,7 +1295,7 @@ class WeightsAndAssociatedSystematics(Module):
 		GenV = []
 		if (search("DYJetsToLL_M-50",self.filename)):
 			genParticles = Collection(event, "GenPart")
-			GenV = list(filter(lambda gen : (gen.pdgId == 23) and (gen.status == 22), genParticles))
+			GenV = list([gen for gen in genParticles if (gen.pdgId == 23) and (gen.status == 22)])
 			if len(GenV) > 0:
 				GenV_pt = GenV[0].pt
 				ewkZWeight *= self.kFactorTool.getEWKZ(GenV_pt)
@@ -1326,7 +1326,7 @@ class WeightsAndAssociatedSystematics(Module):
 
 		elif(search("WJet",self.filename)):
 			genParticles = Collection(event, "GenPart")
-			GenV = list(filter(lambda gen : (abs(gen.pdgId) == 24) and gen.status == 22, genParticles))   
+			GenV = list([gen for gen in genParticles if (abs(gen.pdgId) == 24) and gen.status == 22])   
 			if len(GenV) > 0:
 				GenV_pt = GenV[0].pt
 				ewkWWeight *= self.kFactorTool.getEWKW(GenV_pt)
@@ -1648,7 +1648,7 @@ class WeightsAndAssociatedSystematics(Module):
 
 					#Proceed with the rest of the branches
 					if ((fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_Xbb + fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_QCD)==0):
-						print ("There is a zero in the pnet AK8 discriminator : particleNetLegacy_Xbb = ",fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_Xbb," particleNetLegacy_QCD = ",fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_QCD," filling 0..")
+						print(("There is a zero in the pnet AK8 discriminator : particleNetLegacy_Xbb = ",fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_Xbb," particleNetLegacy_QCD = ",fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_QCD," filling 0.."))
 						Fatjet_pnet_bbvsqcd = 0
 					else:
 						Fatjet_pnet_bbvsqcd = (fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_Xbb)/(fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_Xbb + fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_QCD)
@@ -1713,12 +1713,12 @@ def call_postpoc(files):
 	print(filename)
 	
 	if (search("Run", filename)):
-		print ("This is a ",args.year," Data file = ",filename)
+		print(("This is a ",args.year," Data file = ",filename))
 		mainModule = lambda: WeightsAndAssociatedSystematics(filename,args.year,True,args.runNominal)
 		theorySys = lambda: theorySystematics(filename,args.year,True,args.runNominal)
 		jetmassSys = lambda: JetMassCorrections(filename,args.year,True,args.runNominal)
 	else:
-		print ("This is a ",args.year," MC file = ", filename)
+		print(("This is a ",args.year," MC file = ", filename))
 		mainModule = lambda: WeightsAndAssociatedSystematics(filename,args.year,False,args.runNominal)
 		theorySys = lambda: theorySystematics(filename,args.year,False,args.runNominal)
 		jetmassSys = lambda: JetMassCorrections(filename,args.year,False,args.runNominal)
@@ -1771,14 +1771,14 @@ if __name__ == "__main__":
 		try:
 			print ("Using Multithreading")
 			pool = mp.Pool(int(args.ncores))
-			print ("list", argList)
+			print(("list", argList))
 			res=pool.map(call_postpoc, argList)
 		except Exception as error:
 			print ("MultiProc error - needs debugging")
-			print("An exception occurred:", type(error).__name__)
+			print(("An exception occurred:", type(error).__name__))
 
 	end_time = time.time()
 	elapsed_time = end_time - start_time
-	print("Elapsed Time: {:.2f} seconds".format(elapsed_time))
+	print(("Elapsed Time: {:.2f} seconds".format(elapsed_time)))
 	elapsed_time_hours = elapsed_time / 3600  # Convert seconds to hours
-	print("Elapsed Time: {:.2f} hours".format(elapsed_time_hours))
+	print(("Elapsed Time: {:.2f} hours".format(elapsed_time_hours)))

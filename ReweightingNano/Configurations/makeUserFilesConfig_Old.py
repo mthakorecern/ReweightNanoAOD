@@ -101,7 +101,7 @@ except KeyError:
 with open(os.environ['CMSSW_BASE']+'/src/ReweightNanoAOD/MetaData/SamplesJson_Old/' +args.name) as jsonFile:
     entries = json.load(jsonFile)
 
-keys = entries.keys()
+keys = list(entries.keys())
 #save_path = '/UserConfigs/2016'
 
 for name in keys:

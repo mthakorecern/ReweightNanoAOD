@@ -7,7 +7,7 @@ import json
 def calculatebtagWeight(self, theTree):
     btagWeighting = 1.0
 
-    print ("fatjet_pt ",theTree.gFatJet_pt[0])
+    print(("fatjet_pt ",theTree.gFatJet_pt[0]))
 
     if (theTree.gFatJet_pt[0] >= 200 and theTree.gFatJet_pt[0] < 250):
         btagWeighting = jsonInfo["200_250"]["nominal"]
@@ -76,7 +76,7 @@ def calculatebtagWeight_Up(self, theTree, uncert):
     elif (theTree.gFatJet_pt[0] >= 800):
         btagWeighting_Up = jsonInfo["800_Inf"]["nominal"] + jsonInfo["800_Inf"]["up"]
 
-    print ("the up value btag =",btagWeighting_Up)
+    print(("the up value btag =",btagWeighting_Up))
     self.uncertaintyVariationArrays[uncert][0] = btagWeighting_Up
 
 def calculatebtagWeight_Down(self, theTree, uncert):

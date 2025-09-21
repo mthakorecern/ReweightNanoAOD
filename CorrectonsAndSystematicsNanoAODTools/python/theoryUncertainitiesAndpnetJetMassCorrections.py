@@ -277,11 +277,11 @@ def call_postpoc(files):
 	print(filename)
 	
 	if (search("Run", filename)):
-		print ("This is a ",args.year," Data file = ",filename)
+		print(("This is a ",args.year," Data file = ",filename))
 		theorySys = lambda: theorySystematics(filename,args.year,True,args.runNominal)
 		jetmassSys = lambda: JetMassCorrections(filename,args.year,True,args.runNominal)
 	else:
-		print ("This is a ",args.year," MC file = ", filename)
+		print(("This is a ",args.year," MC file = ", filename))
 		theorySys = lambda: theorySystematics(filename,args.year,False,args.runNominal)
 		jetmassSys = lambda: JetMassCorrections(filename,args.year,False,args.runNominal)
 	
@@ -331,14 +331,14 @@ if __name__ == "__main__":
 		try:
 			print ("Using Multithreading")
 			pool = mp.Pool(int(args.ncores))
-			print ("list", argList)
+			print(("list", argList))
 			res=pool.map(call_postpoc, argList)
 		except Exception as error:
 			print ("MultiProc error - needs debugging")
-			print("An exception occurred:", type(error).__name__)
+			print(("An exception occurred:", type(error).__name__))
 
 	end_time = time.time()
 	elapsed_time = end_time - start_time
-	print("Elapsed Time: {:.2f} seconds".format(elapsed_time))
+	print(("Elapsed Time: {:.2f} seconds".format(elapsed_time)))
 	elapsed_time_hours = elapsed_time / 3600  # Convert seconds to hours
-	print("Elapsed Time: {:.2f} hours".format(elapsed_time_hours))
+	print(("Elapsed Time: {:.2f} hours".format(elapsed_time_hours)))

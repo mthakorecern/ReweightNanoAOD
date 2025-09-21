@@ -1,7 +1,7 @@
 import ROOT
 from Configurations.Weights.WeightDefinition import Weight as Weight
 from TauPOG.TauIDSFs.TauIDSFTool import TauIDSFTool
-import TauIDFunctions
+from . import TauIDFunctions
 
 
 #uncomment this section when we have finalized our weights for deep boosted Tau

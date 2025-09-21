@@ -1,5 +1,5 @@
-from Utilities.RecursiveLoader import RecursiveLoader
-from Configurations.ConfigDefinition import ReweightConfiguration
+from .Utilities.RecursiveLoader import RecursiveLoader
+from .Configurations.ConfigDefinition import ReweightConfiguration
 import argparse
 import traceback
 import sys
@@ -14,6 +14,6 @@ if __name__ == "__main__":
     	args = parser.parse_args()
     	theLoader= RecursiveLoader()
 	for configFile in args.ConfigFiles:
-		print("Loading from configFile: "+configFile)
+		print(("Loading from configFile: "+configFile))
 		theConfigModule = theLoader.LoadFromDirectoryPath(configFile)	
 	

@@ -1,14 +1,14 @@
 #!/user/env/ python
 import ROOT
 import sys
-from Utilities.RecursiveLoader import RecursiveLoader
+from .Utilities.RecursiveLoader import RecursiveLoader
 import argparse
 import traceback
-from Configurations.ConfigDefinition import ReweightConfiguration
+from .Configurations.ConfigDefinition import ReweightConfiguration
 from array import array
 from tqdm import tqdm
-import Utilities.BranchRemovalTool as branchRemovalTool
-from configDefaultPass import *
+from . import Utilities.BranchRemovalTool as branchRemovalTool
+from .configDefaultPass import *
 
 #*******IMPORTANT-NOTE***********
 #When we want to add a new weight, we need to first remove all the old weights and the associated branches (using --Remove option) - this will prevent the creation of duplicate branches which 
@@ -25,7 +25,7 @@ if __name__ == "__main__":
     for configFile in args.ConfigFiles:
         try:
             #first let's go and open the file and get our tree.
-            print("Loading from configFile: "+configFile)
+            print(("Loading from configFile: "+configFile))
             theConfigModule = theLoader.LoadFromDirectoryPath(configFile)
             for item in dir(theConfigModule):
                 theConfig = getattr(theConfigModule,item)
@@ -103,7 +103,7 @@ if __name__ == "__main__":
                         finalWeightVariationsBranches[uncertaintyName] = theTree.Branch(uncertaintyName,finalWeightVariations[uncertaintyName],uncertaintyName+'/F')
             #Now let's loop the tree
             print("Looping over the tree...")
-            for i in tqdm(range(theTree.GetEntries())):
+            for i in tqdm(list(range(theTree.GetEntries()))):
                 theTree.GetEntry(i)
                 #...this could be coded better. Little redundant.
                 #create final weightings
@@ -125,9 +125,9 @@ if __name__ == "__main__":
                         for uncertainty in weight.uncertaintyVariationList:
                             weight.uncertaintyVariationFunctions[uncertainty](weight,theTree,uncertainty)                            
                     #the nominal final weight is a product of all available nominal weights
-                    print ("Final Weight in stages:",theFinalWeight[0],weight.value[0])
+                    print(("Final Weight in stages:",theFinalWeight[0],weight.value[0]))
                     theFinalWeight[0] = theFinalWeight[0] * weight.value[0]
-                    print ("Multiplied weight:",theFinalWeight[0])
+                    print(("Multiplied weight:",theFinalWeight[0]))
                     #if this weight has an up/down uncertainty, let's find it's branch and get it properly modified
                     if weight.hasUpDownUncertainties:
                         for uncertainty in weight.uncertaintyVariationList:
@@ -171,7 +171,7 @@ if __name__ == "__main__":
             theFile.Close()
             del theConfig
     if(numErrors > 0):
-        print("There were "+str(numErrors)+" errors(s).")
+        print(("There were "+str(numErrors)+" errors(s)."))
         print("Please check them.")
     else:
         print("Completed with no errors!")

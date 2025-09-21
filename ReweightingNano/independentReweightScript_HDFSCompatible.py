@@ -2,15 +2,15 @@
 import ROOT
 import os
 import sys
-from Utilities.RecursiveLoader import RecursiveLoader
+from .Utilities.RecursiveLoader import RecursiveLoader
 import argparse
 import traceback
-from Configurations.ConfigDefinition import ReweightConfiguration
+from .Configurations.ConfigDefinition import ReweightConfiguration
 from array import array
 from tqdm import tqdm
 #import Utilities.BranchRemovalTool as branchRemovalTool
-import Utilities.BranchRemovalTool_Ganesh as branchRemovalTool
-from configDefaultPass_2016 import *
+from . import Utilities.BranchRemovalTool_Ganesh as branchRemovalTool
+from .configDefaultPass_2016 import *
 ROOT.PyConfig.IgnoreCommandLineOptions = True
 
 
@@ -31,7 +31,7 @@ if __name__ == "__main__":
     for configFile in args.ConfigFiles:
         try:
             #first let's go and open the file and get our tree.
-            print("Loading from configFile: "+configFile)
+            print(("Loading from configFile: "+configFile))
             theConfigModule = theLoader.LoadFromDirectoryPath(configFile)
             for item in dir(theConfigModule):
                 theConfig = getattr(theConfigModule,item)
@@ -86,7 +86,7 @@ if __name__ == "__main__":
             #create a new file in the scratch area            
             #newFileName = "/nfs_scratch/parida/ReweightFilesTempStore/"+"file_temporary.root"
             newFileName ="/nfs_scratch/parida/ReweightFilesTempStore/"+theConfig.inputFile[:theConfig.inputFile.index(".root")].split("/")[-1] + "_temporary.root"
-            print ("Temporary File location and name = ",newFileName)
+            print(("Temporary File location and name = ",newFileName))
             
             #Open the new file
             newFile = ROOT.TFile(newFileName,"RECREATE")
@@ -144,7 +144,7 @@ if __name__ == "__main__":
                         finalWeightVariationsBranches[uncertaintyName] = theTree.Branch(uncertaintyName,finalWeightVariations[uncertaintyName],uncertaintyName+'/F')
             #Now let's loop the tree
             print("Looping over the tree...")
-            for i in tqdm(range(theTree.GetEntries())):
+            for i in tqdm(list(range(theTree.GetEntries()))):
                 theTree.GetEntry(i)
                 #...this could be coded better. Little redundant.
                 #create final weightings
@@ -216,7 +216,7 @@ if __name__ == "__main__":
             os.system("hadoop fs -moveFromLocal -f "+newFileName+" "+theConfig.inputFile[theConfig.inputFile.index("/store"):])
             del theConfig
     if(numErrors > 0):
-        print("There were "+str(numErrors)+" errors(s).")
+        print(("There were "+str(numErrors)+" errors(s)."))
         print("Please check them.")
     else:
         print("Completed with no errors!")

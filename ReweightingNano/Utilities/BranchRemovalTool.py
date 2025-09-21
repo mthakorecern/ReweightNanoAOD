@@ -18,7 +18,7 @@ def PruneBranches(theFileName,branchesToPrune):
                     try:
                         obj.GetBranch(branch).SetStatus(0)
                     except:
-                        print("Didn't find the branch: "+branch+" in: "+obj.GetName())
+                        print(("Didn't find the branch: "+branch+" in: "+obj.GetName()))
                 obj = obj.CloneTree(-1,"fast")
             obj.Write()
             alreadyGrabbedItems.append(keyObj.GetName())

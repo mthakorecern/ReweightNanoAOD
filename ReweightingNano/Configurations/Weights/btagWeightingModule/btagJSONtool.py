@@ -124,15 +124,15 @@ class BTagWeightTool:
         tagged = self.tagged(jet)
         if tagged:
           weight = SF
-          print(">>"+self.wpname+"_tagged>>"+">>flav_ = "+str(flavor)+">>Pt_ = "+str(pt)+">>Eta_ = "+str(eta)+">>Weight_ = "+str(weight))
+          print((">>"+self.wpname+"_tagged>>"+">>flav_ = "+str(flavor)+">>Pt_ = "+str(pt)+">>Eta_ = "+str(eta)+">>Weight_ = "+str(weight)))
         else:
           eff = self.getEfficiency(pt,eta,flavor)
           if eff==1:
-            print ("Warning! BTagWeightTool.getSF: MC efficiency is 1 for pt=%s, eta=%s, flavor=%s, SF=%s"%(pt,eta,flavor,SF))
+            print(("Warning! BTagWeightTool.getSF: MC efficiency is 1 for pt=%s, eta=%s, flavor=%s, SF=%s"%(pt,eta,flavor,SF)))
             return 1
           else:
             weight = (1-SF*eff)/(1-eff)
-          print(">>"+self.wpname+"_NOTtagged>>"+">>flav_ = "+str(flavor)+">>Pt_ = "+str(pt)+">>Eta_ = "+str(eta)+">>Weight_ = "+str(weight))
+          print((">>"+self.wpname+"_NOTtagged>>"+">>flav_ = "+str(flavor)+">>Pt_ = "+str(pt)+">>Eta_ = "+str(eta)+">>Weight_ = "+str(weight)))
         return weight
         
     def getEfficiency(self,pt,eta,flavor):

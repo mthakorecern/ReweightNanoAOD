@@ -1,8 +1,8 @@
 from PhysicsTools.NanoAODTools.postprocessing.framework.postprocessor import PostProcessor
 from PhysicsTools.NanoAODTools.postprocessing.framework.datamodel import Collection
 from PhysicsTools.NanoAODTools.postprocessing.framework.eventloop import Module
-from Utilities.RecursiveLoader import RecursiveLoader
-from Configurations.ConfigDefinition import ReweightConfiguration
+from .Utilities.RecursiveLoader import RecursiveLoader
+from .Configurations.ConfigDefinition import ReweightConfiguration
 import argparse
 import traceback
 import sys
@@ -22,8 +22,8 @@ class addingWeights(Module):
         self.listOfBranchesWithVariationToAdd = listOfBranchesWithVariationToAdd
         self.finalWeightBranch = finalWeightBranch
 
-        print ("Has the module transferred correctly: ", self.sampleModule)
-        print ("Has the instance of reweighting transferred correctly", self.configObject)
+        print(("Has the module transferred correctly: ", self.sampleModule))
+        print(("Has the instance of reweighting transferred correctly", self.configObject))
         # add any arguments needed after the self and set them here
         
 
@@ -72,7 +72,7 @@ if __name__ == "__main__":
 
     for configFile in args.ConfigFiles:
         try:
-            print("Loading from configFile: "+configFile)
+            print(("Loading from configFile: "+configFile))
             theConfigModule = theLoader.LoadFromDirectoryPath(configFile)
             for item in dir(theConfigModule):
                 theConfig = getattr(theConfigModule,item)
@@ -89,7 +89,7 @@ if __name__ == "__main__":
 
             finalWeightBranch = "finalWeight" 
             fnames = [str(theConfig.inputFile)]
-            print ("file Name:  ",fnames)
+            print(("file Name:  ",fnames))
             outputDir="."
         #addingWeightsConstr = lambda: addingWeights(theConfigModule,theConfig,listOfBranchesToAdd,listOfBranchesWithVariationToAdd,finalWeightBranch)
             p = PostProcessor(outputDir,inputFiles=fnames,branchsel=None,modules=[addingWeightsConstr()], postfix="_CS_Gen_Weight_applied",noOut=False)
@@ -102,7 +102,7 @@ if __name__ == "__main__":
 
 
     if(numErrors > 0):
-        print("There were "+str(numErrors)+" errors(s).")
+        print(("There were "+str(numErrors)+" errors(s)."))
         print("Please check them.")
     else:
         print("Completed with no errors!")

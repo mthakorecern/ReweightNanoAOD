@@ -25,7 +25,7 @@ for x in range(nEntries):
     #print ("The sum of gen weight of a single file = ",runTree.genEventSumw)
     totalNumberOfEvents += runTree.genEventSumw
 
-print ("Final sum of weights = ",totalNumberOfEvents)
+print(("Final sum of weights = ",totalNumberOfEvents))
 
 #totalNumberOfEvents = theFile.cutflow.GetBinContent(1)
 theFile.Close()

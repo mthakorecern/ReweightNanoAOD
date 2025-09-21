@@ -65,20 +65,20 @@ class addbtagwts(Module):
 			jetsgood.append(jets[event.index_gJets[i]])
 
 		if(args.verbose):
-			print("#############################################################PER EVENT ("+str(self.eventCount)+") INFO###################################################################################")
-			print("Number of good jets : ", event.ngood_Jets)
+			print(("#############################################################PER EVENT ("+str(self.eventCount)+") INFO###################################################################################"))
+			print(("Number of good jets : ", event.ngood_Jets))
 			print("Weight Info for loose Jets..........")
 		looseWt = self.btagTool_loose.getWeight(jetsgood)
 		if(args.verbose):
-			print("Number of Loose jets : ", event.ngood_LooseJets," Event weight(prod of indi wts) : ",looseWt)#,self.btagTool_loose.getWeight(jetsgood_loose))
+			print(("Number of Loose jets : ", event.ngood_LooseJets," Event weight(prod of indi wts) : ",looseWt))#,self.btagTool_loose.getWeight(jetsgood_loose))
 			print("Weight Info for medium Jets..........")
 		mediumWt = self.btagTool_medium.getWeight(jetsgood)
 		if(args.verbose):
-			print("Number of Medium jets : ", event.ngood_MediumJets," Event weight(prod of indi wts) :",mediumWt)# ",self.btagTool_medium.getWeight(jetsgood_medium))
+			print(("Number of Medium jets : ", event.ngood_MediumJets," Event weight(prod of indi wts) :",mediumWt))# ",self.btagTool_medium.getWeight(jetsgood_medium))
 			print("Weight Info for tight Jets..........")
 		tightWt = self.btagTool_tight.getWeight(jetsgood)
 		if(args.verbose):
-			print("Number of Tight jets : ", event.ngood_TightJets," Event weight(prod of indi wts) : ",tightWt)#,self.btagTool_tight.getWeight(jetsgood_tight))
+			print(("Number of Tight jets : ", event.ngood_TightJets," Event weight(prod of indi wts) : ",tightWt))#,self.btagTool_tight.getWeight(jetsgood_tight))
 
 		self.out.fillBranch("bjetWeight_loose",looseWt)
 		self.out.fillBranch("bjetWeight_medium",mediumWt)
@@ -93,10 +93,10 @@ def call_postpoc(files):
 	print(filename)
 	
 	if (search("Run", filename)):
-		print ("This is a ",args.year," Data file = ",filename)
+		print(("This is a ",args.year," Data file = ",filename))
 		mainModule = lambda: addbtagwts(args.year,True)
 	else:
-		print ("This is a ",args.year," MC file = ", filename)
+		print(("This is a ",args.year," MC file = ", filename))
 		mainModule = lambda: addbtagwts(args.year,False)
 	
 	p = PostProcessor(args.tempStore,[files], cut=None, branchsel=None,modules=[mainModule()], postfix="",noOut=False,outputbranchsel=None)
@@ -131,8 +131,8 @@ if __name__ == "__main__":
 		try:
 			print ("Using Multithreading")
 			pool = np.Pool(int(args.ncores))
-			print ("list", argList)
+			print(("list", argList))
 			res=pool.map(call_postpoc, argList)
 		except Exception as error:
 			print ("MultiProc error - needs debugging")
-			print("An exception occurred:", type(error).__name__)
+			print(("An exception occurred:", type(error).__name__))

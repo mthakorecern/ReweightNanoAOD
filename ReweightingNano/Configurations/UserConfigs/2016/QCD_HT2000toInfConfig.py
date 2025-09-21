@@ -25,13 +25,13 @@ for x in range(nEntries):
     #print ("The sum of gen weight of a single file = ",runTree.genEventSumw)
     totalNumberOfEvents_runTree += runTree.genEventSumw
 
-print ("Sum of weights from run tree = ",totalNumberOfEvents_runTree)
+print(("Sum of weights from run tree = ",totalNumberOfEvents_runTree))
 
 #totalNumberOfEvents = theFile.cutflow.GetBinContent(1)
 totalNumberOfEvents = totalNumberOfEvents_runTree
 
-print ("Sum of weights from histogram = ",theFile.cutflow.GetBinContent(1))
-print ("The one we will use = ",totalNumberOfEvents)
+print(("Sum of weights from histogram = ",theFile.cutflow.GetBinContent(1)))
+print(("The one we will use = ",totalNumberOfEvents))
 theFile.Close()
 
 QCD_HT2000toInfConfig.inputFile = jsonInfo[QCD_HT2000toInfConfig.name]['file']

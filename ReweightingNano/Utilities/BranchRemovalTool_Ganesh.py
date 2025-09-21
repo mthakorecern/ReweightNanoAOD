@@ -9,7 +9,7 @@ def PruneBranches(theFileName,branchesToPrune):
 
     #newFile = ROOT.TFile("Temporary.root","RECREATE")
     newFileName = theFileName[:theFileName.index(".root")] + "_temporary.root"
-    print ("Temporary File name = ",newFileName)
+    print(("Temporary File name = ",newFileName))
     newFile = ROOT.TFile(newFileName,"RECREATE")
     alreadyGrabbedItems = []
     for keyObj in pruneFile.GetListOfKeys():
@@ -21,7 +21,7 @@ def PruneBranches(theFileName,branchesToPrune):
                     try:
                         obj.GetBranch(branch).SetStatus(0)
                     except:
-                        print("Didn't find the branch: "+branch+" in: "+obj.GetName())
+                        print(("Didn't find the branch: "+branch+" in: "+obj.GetName()))
                 obj = obj.CloneTree(-1,"fast")
             obj.Write()
             alreadyGrabbedItems.append(keyObj.GetName())

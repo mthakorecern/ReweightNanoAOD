@@ -2,14 +2,14 @@
 import ROOT
 import os
 import sys
-from Utilities.RecursiveLoader import RecursiveLoader
+from .Utilities.RecursiveLoader import RecursiveLoader
 import argparse
 import traceback
-from Configurations.ConfigDefinition import ReweightConfiguration
+from .Configurations.ConfigDefinition import ReweightConfiguration
 from array import array
 from tqdm import tqdm
 #import Utilities.BranchRemovalTool as branchRemovalTool
-import Utilities.BranchRemovalTool_Ganesh as branchRemovalTool
+from . import Utilities.BranchRemovalTool_Ganesh as branchRemovalTool
 #from configDefaultPass_2016 import *
 ROOT.PyConfig.IgnoreCommandLineOptions = True
 import multiprocessing as  np
@@ -22,7 +22,7 @@ from treeReaderArrayTools import InputTree
 def reweight_multiprocessing(configFile):    
     try:
         #first let's go and open the file and get our tree.
-        print("Loading from configFile: "+configFile)
+        print(("Loading from configFile: "+configFile))
         theConfigModule = theLoader.LoadFromDirectoryPath(configFile)
         for item in dir(theConfigModule):
             theConfig = getattr(theConfigModule,item)
@@ -72,7 +72,7 @@ def reweight_multiprocessing(configFile):
         #newFileName = "/nfs_scratch/parida/ReweightFilesTempStore/"+"file_temporary.root"
         #newFileName ="/nfs_scratch/parida/ReweightFilesTempStore/"+theConfig.inputFile[:theConfig.inputFile.index(".root")].split("/")[-1] + "_temporary.root"
         newFileName = args.tempStore+"/"+theConfig.inputFile[:theConfig.inputFile.index(".root")].split("/")[-1] + "_temporary.root"
-        print ("Temporary File location and name = ",newFileName)
+        print(("Temporary File location and name = ",newFileName))
         
         #Open the new file
         newFile = ROOT.TFile(newFileName,"RECREATE")
@@ -126,7 +126,7 @@ def reweight_multiprocessing(configFile):
                     finalWeightVariationsBranches[uncertaintyName] = theTree.Branch(uncertaintyName,finalWeightVariations[uncertaintyName],uncertaintyName+'/F')
         #Now let's loop the tree
         print("Looping over the tree...")
-        for i in tqdm(range(theTree.GetEntries())):
+        for i in tqdm(list(range(theTree.GetEntries()))):
             theTree.GetEntry(i)
             #...this could be coded better. Little redundant.
             #create final weightings
@@ -215,10 +215,10 @@ if __name__ == "__main__":
     numErrors = 0
     if (args.year=="2016APV"):
         print ("Importing the 2016APV default config file")
-        from configDefaultPass_2016APV import *
+        from .configDefaultPass_2016APV import *
     elif (args.year=="2016"):
         print ("Importing the 2016 default config file")
-        from configDefaultPass_2016 import *
+        from .configDefaultPass_2016 import *
     elif (args.year=="2017"):
         print ("Importing the 2017 default config file")
         from configDefaultPass_2017 import *
@@ -233,6 +233,6 @@ if __name__ == "__main__":
     pool = np.Pool(int(args.ncores))
     res=pool.map(reweight_multiprocessing,configList)
 
-    print("Total number of errors = ",numErrors)
+    print(("Total number of errors = ",numErrors))
 
         
